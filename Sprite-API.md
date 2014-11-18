@@ -1,5 +1,9 @@
 # Sprite API
 ## Attributes
+### Class Level
+* _list - an array of all ```Sprite``` instances
+* _sortRule - determines in what order the sprites should be drawn
+### Instance Level
 * _dis - determines how ```this``` sprite should be displayed
     * image - JavaScript ```Image()``` object
     * width - width of the imageFile
@@ -7,9 +11,9 @@
     * visible - boolean to determine if ```this``` sprite is visible
     * boundAction - determines how ```this``` sprite behaves when it hits a boundary
 * _pos - describes the position of ```this``` sprite on screen
-    * x - x position measured from center of canvas
-    * y - y position measured from center of canvas
-    * z - z level, determines in what order all Sprites should be drawn
+    * x - x position measured in cartesian pixels from center of canvas
+    * y - y position measured in cartesian pixels from center of canvas
+    * z - z level, determines in what order all ```Sprites``` should be drawn
     * a - angle, measured in radians in the normal way
 * _mot - describes the motion (change in position) of ```this``` sprite on screen
     * dx - change in x, measured in px/sec
