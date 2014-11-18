@@ -3,6 +3,7 @@
 ### Class Level
 * _list - an array of all ```Sprite``` instances
 * _sortRule - determines in what order the sprites should be drawn
+
 ### Instance Level
 * _dis - determines how ```this``` sprite should be displayed
     * image - JavaScript ```Image()``` object
