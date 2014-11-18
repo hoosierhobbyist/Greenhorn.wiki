@@ -57,3 +57,6 @@
 * ```_update()``` - make internal adjustments each frame, is run asynchronously
 * ```report()``` - return a string representing all relevant debugging information
 * ```log()``` - log ```this.report()``` to the console
+
+# Notes
+(coming soon to a wiki near you)
