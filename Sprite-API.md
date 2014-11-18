@@ -114,3 +114,15 @@
     * ```if 'motAngle' change dx and dy to maintain speed```
     * ```if 'accAngle' change ddx and ddy to maintain rate```
     * ```else throw new Error "#{what} is not a change-able Sprite attribute```
+* ```collidesWith(other)``` - returns true if bounding rectangles overlap
+* ```collidesWithMouse()``` - return true if mouse is inside of bounding rectangle
+* ```distanceTo(other)``` - return the distance in pixels to ```other```
+* ```distanceToMouse()``` - return the distance in pixels to the mouse
+* ```angleTo(other)``` - return the angle in radians to ```other```
+* ```angleToMouse()``` - return the angle in radians to the mouse
+* ```_calcBorders()``` - adjust ```this``` sprite's bounding rectangle
+* ```_draw()``` - draw ```this``` sprite on the canvas
+* ```_checkBounds()``` - check if ```this``` spite is off screen, and react accordingly
+* ```_update()``` - make internal adjustments each frame, is run asynchronously
+* ```report()``` - return a string representing all relevant debugging information
+* ```log()``` - log ```this.report()``` to the console
