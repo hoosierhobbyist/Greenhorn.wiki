@@ -10,6 +10,7 @@
     * ```height``` - height of the imageFile
     * ```visible``` - boolean to determine if ```this``` sprite is visible
     * ```boundAction``` - determines how ```this``` sprite behaves when it hits a boundary
+    * ```context``` - used to render image on canvas
 * ```_pos``` - describes the position of ```this``` sprite on screen
     * ```x``` - x position measured in cartesian pixels from center of canvas
     * ```y``` - y position measured in cartesian pixels from center of canvas
@@ -38,3 +39,23 @@
 * ```setAll(what, to, excep...)``` - ```what = to``` for all sprites not in ```excep```
 * ```changeAll(what, step, excep...)``` - ```what += step``` for all sprites not in ```excep```
 * ```_drawAll()``` - draw all ```Sprites``` according to ```_sortRule```
+
+### Instance Level
+* ```constructor(config)```
+    * ```config.x``` - the x coordinate (default 0)
+    * ```config.y``` - the y coordinate (default 0)
+    * ```config.z``` - the z level (default 0)
+    * ```config.a``` - the angle in radians (default 0)
+    * ```config.dx``` - the rate of change of x (default 0)
+    * ```config.dy``` - the rate of change of y (default 0)
+    * ```config.dz``` - the rate of change of z (default 0)
+    * ```config.da``` - the rate of change of a (default 0)
+    * ```config.ddx``` - the rate of change of dx (default 0)
+    * ```config.ddy``` - the rate of change of dy (default 0)
+    * ```config.ddz``` - the rate of change of dz (default 0)
+    * ```config.dda``` - the rate of change of da (default 0)
+    * ```config.width``` - the width of the source image (default 64)
+    * ```config.height``` - the height of the source image (default 64)
+    * ```config.imageFile``` - the url given to ```_dis.image.src``` (default "")
+    * ```config.visible``` - determines whether or not ```this``` is visible (default true)
+    * ```config.boundAction``` - how ```this``` sprite should behave at a boundary (default "WRAP")
