@@ -1,4 +1,4 @@
-## Attributes
+# Attributes
 ### Class Level
 * ```_list``` - an array of all ```Sprite``` instances
 * ```_sortRule``` - determines in what order the sprites should be drawn
@@ -32,7 +32,7 @@
     * ```right``` - the right side of the bounding rectangle
     * ```left``` - the left side of the bounding rectangle
 
-## Methods
+# Methods
 ### Class Level
 * ```howMany()``` - returns number of ```Sprite``` instances
 * ```getAll(what, excep...)``` - returns an array of ```what```s from all sprites not in ```excep```
@@ -59,3 +59,22 @@
     * ```config.imageFile``` - the url given to ```_dis.image.src``` (default "")
     * ```config.visible``` - determines whether or not ```this``` is visible (default true)
     * ```config.boundAction``` - how ```this``` sprite should behave at a boundary (default "WRAP")
+* ```get(what)```
+    * ```when what is display return this._dis```
+    * ```when what is position return this._pos```
+    * ```when what is motion return this._mot```
+    * ```when what is acceleration return this._acc```
+    * ```when what is borders return this._borders```
+    * ```when what is imageFile return this._dis.image.src```
+    * ```when what is width or height or visible or boundAction return this._dis[what]```
+    * ```when what is x or y or z or a return this._pos[what]```
+    * ```when what is dx or dy or dz or da return this._mot[what]```
+    * ```when what is ddx or ddy or ddz or dda return this._acc[what]```
+    * ```when what is top or bottom or left or right return this._borders[what]```
+    * ```when what is distance return Math.sqrt(this._pos.x**2 + this._pos.y**2)```
+    * ```when what is speed return Math.sqrt(this._mot.dx**2 + this._mot.dy**2)```
+    * ```when what is rate return Math.sqrt(this._acc.ddx**2 + this._acc.ddy**2)```
+    * ```when what is posAngle return Math.atan2(this._pos.y, this._pos.x)```
+    * ```when what is motAngle return Math.atan2(this._mot.dy, this._mot.dx)```
+    * ```when what is accAngle return Math.atan2(this._acc.ddy, this._acc.ddx)```
+    * ```else throw new Error "#{what} is not a get-able Sprite attribute"```
