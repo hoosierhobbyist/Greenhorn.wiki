@@ -1,0 +1,27 @@
+## Attributes
+* _dis
+    * image
+    * width
+    * height
+    * visible
+    * boundAction
+* _pos
+    * x
+    * y
+    * z
+    * a
+* _mot
+    * dx
+    * dy
+    * dz
+    * da
+* _acc
+    * ddx
+    * ddy
+    * ddz
+    * dda
+* _borders
+    * top
+    * bottom
+    * right
+    * left
