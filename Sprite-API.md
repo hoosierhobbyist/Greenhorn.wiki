@@ -59,14 +59,15 @@
     * ```config.imageFile``` - the url given to ```_dis.image.src``` (default "")
     * ```config.visible``` - determines whether or not ```this``` is visible (default true)
     * ```config.boundAction``` - ```this``` sprite's boundAction (default "WRAP")
-* ```get(what)```
+* ```get(what)``` - returns ```this.what```
     * ```if 'display' return this._dis```
     * ```if 'position' return this._pos```
     * ```if 'motion' return this._mot```
     * ```if 'acceleration' return this._acc```
     * ```if 'borders' return this._borders```
     * ```if 'imageFile' return this._dis.image.src```
-    * ```if 'width' or 'height' or 'visible' or 'boundAction' return this._dis[what]```
+    * ```if 'width' or 'height' return this._dis[what]```
+    * ```if 'visible' or 'boundAction' return this._dis[what]```
     * ```if 'x' or 'y' or 'z' or 'a' return this._pos[what]```
     * ```if 'dx' or 'dy' or 'dz' or 'da' return this._mot[what]```
     * ```if 'ddx' or 'ddy' or 'ddz' or 'dda' return this._acc[what]```
@@ -78,3 +79,22 @@
     * ```if 'motAngle' return Math.atan2(this._mot.dy, this._mot.dx)```
     * ```if 'accAngle' return Math.atan2(this._acc.ddy, this._acc.ddx)```
     * ```else throw new Error "#{what} is not a get-able Sprite attribute"```
+* ```set(what, to)``` - always returns a reference to ```this```
+    * ```if 'display' this.set(k, v) for k, v of to```
+    * ```if 'position' this.set(k, v) for k, v of to```
+    * ```if 'motion' this.set(k, v) for k, v of to```
+    * ```if 'acceleration' this.set(k, v) for k, v of to```
+    * ```if 'config' this.set(k, v) for k, v of to```
+    * ```if 'imageFile' this._dis.image.src = to```
+    * ```if 'width' or 'height' this._dis[what] = to```
+    * ```if 'visible' or 'boundAction' this._dis[what] = to```
+    * ```if 'x' or 'y' or 'z' or 'a' this._pos[what] = to```
+    * ```if 'dx' or 'dy' or 'dz' or 'da' this._mot[what] = to```
+    * ```if 'ddx' or 'ddy' or 'ddz' or 'dda' this._acc[what] = to```
+    * ```if 'distance' set x and y to maintain posAngle```
+    * ```if 'speed' set dx and dy to maintain motAngle```
+    * ```if 'rate' set ddx and ddy to maintain accAngle```
+    * ```if 'posAngle' set x and y to maintain distance```
+    * ```if 'motAngle' set dx and dy to maintain speed```
+    * ```if 'accAngle' set ddx and ddy to maintain rate```
+    * ```else throw new Error "#{what} is not a set-able Sprite attribute```
