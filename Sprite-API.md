@@ -41,7 +41,7 @@
 * ```_drawAll()``` - draw all ```Sprites``` according to ```_sortRule```
 
 ### Instance Level
-* ```constructor(config)```
+* ```constructor(config)```- return a reference to the newly created ```Sprite```
     * ```config.x``` - the x coordinate (default 0)
     * ```config.y``` - the y coordinate (default 0)
     * ```config.z``` - the z level (default 0)
@@ -80,11 +80,11 @@
     * ```if 'accAngle' return Math.atan2(this._acc.ddy, this._acc.ddx)```
     * ```else throw new Error "#{what} is not a get-able Sprite attribute"```
 * ```set(what, to)``` - always returns a reference to ```this```
-    * ```if 'display' this.set(k, v) for k, v of to```
-    * ```if 'position' this.set(k, v) for k, v of to```
-    * ```if 'motion' this.set(k, v) for k, v of to```
-    * ```if 'acceleration' this.set(k, v) for k, v of to```
-    * ```if 'config' this.set(k, v) for k, v of to```
+    * ```if 'display' set(k, v) for k, v of to```
+    * ```if 'position' set(k, v) for k, v of to```
+    * ```if 'motion' set(k, v) for k, v of to```
+    * ```if 'acceleration' set(k, v) for k, v of to```
+    * ```if 'config' set(k, v) for k, v of to```
     * ```if 'imageFile' this._dis.image.src = to```
     * ```if 'width' or 'height' this._dis[what] = to```
     * ```if 'visible' or 'boundAction' this._dis[what] = to```
@@ -98,3 +98,19 @@
     * ```if 'motAngle' set dx and dy to maintain speed```
     * ```if 'accAngle' set ddx and ddy to maintain rate```
     * ```else throw new Error "#{what} is not a set-able Sprite attribute```
+* ```change(what, step)``` - always returns a reference to ```this```
+    * ```if 'display' change(k.slice(1), v) for k, v of step```
+    * ```if 'position' change(k.slice(1), v) for k, v of step```
+    * ```if 'motion' change(k.slice(1), v) for k, v of step```
+    * ```if 'acceleration' change(k.slice(1), v) for k, v of step```
+    * ```if 'width' or 'height' this._dis[what] += step```
+    * ```if 'x' or 'y' or 'z' or 'a' this._pos[what] += step```
+    * ```if 'dx' or 'dy' or 'dz' or 'da' this._mot[what] += step```
+    * ```if 'ddx' or 'ddy' or 'ddz' or 'dda' this._acc[what] += step```
+    * ```if 'distance' change x and y to maintain posAngle```
+    * ```if 'speed' change dx and dy to maintain motAngle```
+    * ```if 'rate' change ddx and ddy to maintain accAngle```
+    * ```if 'posAngle' change x and y to maintain distance```
+    * ```if 'motAngle' change dx and dy to maintain speed```
+    * ```if 'accAngle' change ddx and ddy to maintain rate```
+    * ```else throw new Error "#{what} is not a change-able Sprite attribute```
