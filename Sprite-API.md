@@ -60,21 +60,21 @@
     * ```config.visible``` - determines whether or not ```this``` is visible (default true)
     * ```config.boundAction``` - ```this``` sprite's boundAction (default "WRAP")
 * ```get(what)```
-    * ```if display return this._dis```
-    * ```if position return this._pos```
-    * ```if motion return this._mot```
-    * ```if acceleration return this._acc```
-    * ```if borders return this._borders```
-    * ```if imageFile return this._dis.image.src```
-    * ```if width or height or visible or boundAction return this._dis[what]```
-    * ```if x or y or z or a return this._pos[what]```
-    * ```if dx or dy or dz or da return this._mot[what]```
-    * ```if ddx or ddy or ddz or dda return this._acc[what]```
-    * ```if top or bottom or left or right return this._borders[what]```
-    * ```if distance return Math.sqrt(this._pos.x**2 + this._pos.y**2)```
-    * ```if speed return Math.sqrt(this._mot.dx**2 + this._mot.dy**2)```
-    * ```if rate return Math.sqrt(this._acc.ddx**2 + this._acc.ddy**2)```
-    * ```if posAngle return Math.atan2(this._pos.y, this._pos.x)```
-    * ```if motAngle return Math.atan2(this._mot.dy, this._mot.dx)```
-    * ```if accAngle return Math.atan2(this._acc.ddy, this._acc.ddx)```
+    * ```if 'display' return this._dis```
+    * ```if 'position' return this._pos```
+    * ```if 'motion' return this._mot```
+    * ```if 'acceleration' return this._acc```
+    * ```if 'borders' return this._borders```
+    * ```if 'imageFile' return this._dis.image.src```
+    * ```if 'width' or 'height' or 'visible' or 'boundAction' return this._dis[what]```
+    * ```if 'x' or 'y' or 'z' or 'a' return this._pos[what]```
+    * ```if 'dx' or 'dy' or 'dz' or 'da' return this._mot[what]```
+    * ```if 'ddx' or 'ddy' or 'ddz' or 'dda' return this._acc[what]```
+    * ```if 'top' or 'bottom' or 'left' or 'right' return this._borders[what]```
+    * ```if 'distance' return Math.sqrt(this._pos.x**2 + this._pos.y**2)```
+    * ```if 'speed' return Math.sqrt(this._mot.dx**2 + this._mot.dy**2)```
+    * ```if 'rate' return Math.sqrt(this._acc.ddx**2 + this._acc.ddy**2)```
+    * ```if 'posAngle' return Math.atan2(this._pos.y, this._pos.x)```
+    * ```if 'motAngle' return Math.atan2(this._mot.dy, this._mot.dx)```
+    * ```if 'accAngle' return Math.atan2(this._acc.ddy, this._acc.ddx)```
     * ```else throw new Error "#{what} is not a get-able Sprite attribute"```
