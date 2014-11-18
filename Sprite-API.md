@@ -1,27 +1,28 @@
+# Sprite API
 ## Attributes
-* _dis
-    * image
-    * width
-    * height
-    * visible
-    * boundAction
-* _pos
-    * x
-    * y
-    * z
-    * a
-* _mot
-    * dx
-    * dy
-    * dz
-    * da
-* _acc
-    * ddx
-    * ddy
-    * ddz
-    * dda
-* _borders
-    * top
-    * bottom
-    * right
-    * left
+* _dis - determines how ```this``` sprite should be displayed
+    * image - JavaScript ```Image()``` object
+    * width - width of the imageFile
+    * height - height of the imageFile
+    * visible - boolean to determine if ```this``` sprite is visible
+    * boundAction - determines how ```this``` sprite behaves when it hits a boundary
+* _pos - describes the position of ```this``` sprite on screen
+    * x - x position measured from center of canvas
+    * y - y position measured from center of canvas
+    * z - z level, determines in what order all Sprites should be drawn
+    * a - angle, measured in radians in the normal way
+* _mot - describes the motion (change in position) of ```this``` sprite on screen
+    * dx - change in x, measured in px/sec
+    * dy - change in y, measured in px/sec
+    * dz - change in z, measured in levels/sec
+    * da - change in a, measured in radians/sec
+* _acc - describes the acceleration (change in motion) of ```this``` sprite on screen
+    * ddx - change in dx, measured in px/sec**2
+    * ddy - change in dy, measured in px/sec**2
+    * ddz - change in dz, measured in levels/sec**2
+    * dda - change in da, measured in radians/sec**2
+* _borders - (may soon be deprecated)
+    * top - the top of the bounding rectangle
+    * bottom - the bottom of the bounding rectangle
+    * right - the right side of the bounding rectangle
+    * left - the left side of the bounding rectangle
