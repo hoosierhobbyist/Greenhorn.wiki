@@ -58,23 +58,23 @@
     * ```config.height``` - the height of the source image (default 64)
     * ```config.imageFile``` - the url given to ```_dis.image.src``` (default "")
     * ```config.visible``` - determines whether or not ```this``` is visible (default true)
-    * ```config.boundAction``` - how ```this``` sprite should behave at a boundary (default "WRAP")
+    * ```config.boundAction``` - ```this``` sprite's boundAction (default "WRAP")
 * ```get(what)```
-    * ```when what is display return this._dis```
-    * ```when what is position return this._pos```
-    * ```when what is motion return this._mot```
-    * ```when what is acceleration return this._acc```
-    * ```when what is borders return this._borders```
-    * ```when what is imageFile return this._dis.image.src```
-    * ```when what is width or height or visible or boundAction return this._dis[what]```
-    * ```when what is x or y or z or a return this._pos[what]```
-    * ```when what is dx or dy or dz or da return this._mot[what]```
-    * ```when what is ddx or ddy or ddz or dda return this._acc[what]```
-    * ```when what is top or bottom or left or right return this._borders[what]```
-    * ```when what is distance return Math.sqrt(this._pos.x**2 + this._pos.y**2)```
-    * ```when what is speed return Math.sqrt(this._mot.dx**2 + this._mot.dy**2)```
-    * ```when what is rate return Math.sqrt(this._acc.ddx**2 + this._acc.ddy**2)```
-    * ```when what is posAngle return Math.atan2(this._pos.y, this._pos.x)```
-    * ```when what is motAngle return Math.atan2(this._mot.dy, this._mot.dx)```
-    * ```when what is accAngle return Math.atan2(this._acc.ddy, this._acc.ddx)```
+    * ```if display return this._dis```
+    * ```if position return this._pos```
+    * ```if motion return this._mot```
+    * ```if acceleration return this._acc```
+    * ```if borders return this._borders```
+    * ```if imageFile return this._dis.image.src```
+    * ```if width or height or visible or boundAction return this._dis[what]```
+    * ```if x or y or z or a return this._pos[what]```
+    * ```if dx or dy or dz or da return this._mot[what]```
+    * ```if ddx or ddy or ddz or dda return this._acc[what]```
+    * ```if top or bottom or left or right return this._borders[what]```
+    * ```if distance return Math.sqrt(this._pos.x**2 + this._pos.y**2)```
+    * ```if speed return Math.sqrt(this._mot.dx**2 + this._mot.dy**2)```
+    * ```if rate return Math.sqrt(this._acc.ddx**2 + this._acc.ddy**2)```
+    * ```if posAngle return Math.atan2(this._pos.y, this._pos.x)```
+    * ```if motAngle return Math.atan2(this._mot.dy, this._mot.dx)```
+    * ```if accAngle return Math.atan2(this._acc.ddy, this._acc.ddx)```
     * ```else throw new Error "#{what} is not a get-able Sprite attribute"```
