@@ -1,5 +1,5 @@
 # class Greenhorn
-The Greenhorn class is a class
+The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work. There is no reason to instantiate this class with something like `dontDoThis = new Greenhorn()`. All attributes and methods exist on the class level and can be considered `static`-ish.
 ## Attributes
 * ```_elmnts``` - all of the engine elements
     * ```main``` - a div to hold all other elements
