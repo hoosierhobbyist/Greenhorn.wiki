@@ -1,5 +1,5 @@
 # class Greenhorn
-The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work. There is no reason to instantiate this class with something like `dontDoThis = new Greenhorn()`. All attributes and methods exist on the class level and can be considered `static`-ish.
+The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work and also to provide a `context` for all instances of `Sprite` to use to render themselves. There is no reason to instantiate this class with something like `var dontDoThis = new Greenhorn();`. All attributes and methods exist on the class level and can be considered `static`-ish.
 ## Attributes
 * ```_elmnts``` - all of the engine elements
     * ```main``` - a div to hold all other elements
@@ -28,6 +28,7 @@ The Greenhorn class is the engine itself. It's job is to manage all of the HTML 
 Notes? You want NOTES?! What do you think I am, responsible?
 
 # class Sprite
+The `Sprite` class is the heart and soul of this library. It is responsible for providing a basic framework that all instances and instances of derived classes can use to display themselves on the canvas, and use to interact with the mouse, keyboard, and other sprites in interesting ways. The `Sprite` class itself keeps track of all instances and uses it's `_sortRule` to draw them all in order once per frame.
 ## Attributes
 ### Class Level
 * ```_list``` - an array of all ```Sprite``` instances
