@@ -131,3 +131,6 @@ The `TextBox` class is a direct extension of the Sprite class. The only real dif
 * `showBorder()` - makes border visible
 * `hideBorder()` - makes border invisible
 * `_fitText()` - resize `this` to perfectly frame the text
+
+## Notes
+Notes?! You don't need no freaking notes!
