@@ -2,28 +2,28 @@
 The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work and also to provide a `context` for all instances of `Sprite` to use to render themselves. There is no reason to instantiate this class with something like `var dontDoThis = new Greenhorn();`. All attributes and methods exist on the class level and can be considered `static`-ish.
 
 ## Attributes
-* ```_elmnts``` - all of the engine elements
-    * ```main``` - a div to hold all other elements
-    * ```title``` - an h2 element to display the game's name
-    * ```leftPanel``` - a div used to optionally display useful information
-    * ```canvas``` - a canvas element used to draw images in interesting ways
-    * ```rightPanel``` - a div used to optionally display useful information
-    * ```bottomPanel``` - a div used to optionally display useful information
+* `_elmnts` - all of the engine elements
+    * `main` - a div to hold all other elements
+    * `title` - an h2 element to display the game's name
+    * `leftPanel` - a div used to optionally display useful information
+    * `canvas` - a canvas element used to draw images in interesting ways
+    * `rightPanel` - a div used to optionally display useful information
+    * `bottomPanel` - a div used to optionally display useful information
 
 ## Methods
-* ```getMouseX()``` - return the x position of the mouse on ```this._elmnts.canvas```
-* ```getMouseY()``` - return the y position of the mouse on ```this._elmnts.canvas```
-* ```getBound(side)``` - return ```this._elmnts.canvas``` bounds (cartessian style)
-* ```get(elmnt, attr)``` - return ```this._elmnts[elmnt]``` or ```this._elmnts[elmnt][attr]```
-* ```set(elmnt, attr, what)``` - ```this._elmnts[elmnt][attr] = what```
-* ```addButton(where, label, style, whenClicked)``` - add a button to one of the panels
-* ```start()``` - start the engine (mandatory, should be called in ```document.body.onload```)
-* ```stop()``` - stop the engine
-* ```clear()``` - clear ```this._elmnts.canvas```, happens once per frame
-* ```hide()``` - hide ```this._elmnts.main```
-* ```show()``` - show ```this._elmnts.main```
-* ```hideCursor()``` - hide the cursor when it is over ```this._elmnts.canvas```
-* ```showCursor()``` - show the cursor when it is over ```this._elmnts.canvas```
+* `getMouseX()` - return the x position of the mouse on `this._elmnts.canvas`
+* `getMouseY()` - return the y position of the mouse on `this._elmnts.canvas`
+* `getBound(side)` - return `this._elmnts.canvas` bounds (cartessian style)
+* `get(elmnt, attr)` - return `this._elmnts[elmnt]` or `this._elmnts[elmnt][attr]`
+* `set(elmnt, attr, what)` - `this._elmnts[elmnt][attr] = what`
+* `addButton(where, label, style, whenClicked)` - add a button to one of the panels
+* `start()` - start the engine (mandatory, should be called in `document.body.onload`)
+* `stop()` - stop the engine
+* `clear()` - clear `this._elmnts.canvas`, happens once per frame
+* `hide()` - hide `this._elmnts.main`
+* `show()` - show `this._elmnts.main`
+* `hideCursor()` - hide the cursor when it is over `this._elmnts.canvas`
+* `showCursor()` - show the cursor when it is over `this._elmnts.canvas`
 
 ##Notes
 Notes? You want NOTES?! What do you think I am, responsible?
@@ -33,57 +33,57 @@ The `Sprite` class is the heart and soul of this library. It is responsible for 
 
 ## Attributes
 ### Class Level
-* ```_list``` - an array of all ```Sprite``` instances
-* ```_sortRule``` - determines in what order the sprites should be drawn
+* `_list` - an array of all `Sprite` instances
+* `_sortRule` - determines in what order the sprites should be drawn
 
 ### Instance Level
-* ```_dis``` - determines how ```this``` sprite should be displayed
-    * ```image``` - JavaScript ```Image()``` object
-    * ```width``` - width of the imageFile
-    * ```height``` - height of the imageFile
-    * ```visible``` - boolean to determine if ```this``` sprite is visible
-    * ```boundAction``` - determines how ```this``` sprite behaves when it hits a boundary
-    * ```context``` - used to render image on canvas
-* ```_pos``` - describes the position of ```this``` sprite on screen
-    * ```x``` - x position measured in cartesian pixels from center of canvas
-    * ```y``` - y position measured in cartesian pixels from center of canvas
-    * ```z``` - z level, determines in what order all ```Sprites``` should be drawn
-    * ```a``` - angle, measured in radians in the normal way
-* ```_mot``` - describes the motion (change in position) of ```this``` sprite on screen
-    * ```dx``` - change in x, measured in px/sec
-    * ```dy``` - change in y, measured in px/sec
-    * ```dz``` - change in z, measured in levels/sec
-    * ```da``` - change in a, measured in radians/sec
-* ```_acc``` - describes the acceleration (change in motion) of ```this``` sprite on screen
-    * ```ddx``` - change in dx, measured in px/sec**2
-    * ```ddy``` - change in dy, measured in px/sec**2
-    * ```ddz``` - change in dz, measured in levels/sec**2
-    * ```dda``` - change in da, measured in radians/sec**2
+* `_dis` - determines how `this` sprite should be displayed
+    * `image` - JavaScript `Image()` object
+    * `width` - width of the imageFile
+    * `height` - height of the imageFile
+    * `visible` - boolean to determine if `this` sprite is visible
+    * `boundAction` - determines how `this` sprite behaves when it hits a boundary
+    * `context` - used to render image on canvas
+* `_pos` - describes the position of `this` sprite on screen
+    * `x` - x position measured in cartesian pixels from center of canvas
+    * `y` - y position measured in cartesian pixels from center of canvas
+    * `z` - z level, determines in what order all `Sprites` should be drawn
+    * `a` - angle, measured in radians in the normal way
+* `_mot` - describes the motion (change in position) of `this` sprite on screen
+    * `dx` - change in x, measured in px/sec
+    * `dy` - change in y, measured in px/sec
+    * `dz` - change in z, measured in levels/sec
+    * `da` - change in a, measured in radians/sec
+* `_acc` - describes the acceleration (change in motion) of `this` sprite on screen
+    * `ddx` - change in dx, measured in px/sec**2
+    * `ddy` - change in dy, measured in px/sec**2
+    * `ddz` - change in dz, measured in levels/sec**2
+    * `dda` - change in da, measured in radians/sec**2
 
 ## Methods
 ### Class Level
-* ```howMany()``` - returns number of ```Sprite``` instances
-* ```getAll(what, excep...)``` - returns an array of ```what```s from all sprites not in ```excep```
-* ```setAll(what, to, excep...)``` - ```what = to``` for all sprites not in ```excep```
-* ```changeAll(what, step, excep...)``` - ```what += step``` for all sprites not in ```excep```
-* ```_drawAll()``` - draw all ```Sprites``` according to ```_sortRule```
+* `howMany()` - returns number of `Sprite` instances
+* `getAll(what, excep...)` - returns an array of `what`s from all sprites not in `excep`
+* `setAll(what, to, excep...)` - `what = to` for all sprites not in `excep`
+* `changeAll(what, step, excep...)` - `what += step` for all sprites not in `excep`
+* `_drawAll()` - draw all `Sprites` according to `_sortRule`
 
 ### Instance Level
-* ```constructor(config)```- return a reference to the newly created ```Sprite```
-* ```get(what)``` - returns ```this.what```
-* ```set(what, to)``` - always returns a reference to ```this```
-* ```change(what, step)``` - always returns a reference to ```this```
-* ```collidesWith(other)``` - returns true if bounding rectangles overlap
-* ```collidesWithMouse()``` - return true if mouse is inside of bounding rectangle
-* ```distanceTo(other)``` - return the distance in pixels to ```other```
-* ```distanceToMouse()``` - return the distance in pixels to the mouse
-* ```angleTo(other)``` - return the angle in radians to ```other```
-* ```angleToMouse()``` - return the angle in radians to the mouse
-* ```_draw()``` - draw ```this``` sprite on the canvas
-* ```_checkBounds()``` - check if ```this``` spite is off screen, and react accordingly
-* ```_update()``` - make internal adjustments each frame, is run asynchronously
-* ```report()``` - return a string representing all relevant debugging information
-* ```log()``` - log ```this.report()``` to the console
+* `constructor(config)`- return a reference to the newly created `Sprite`
+* `get(what)` - returns `this.what`
+* `set(what, to)` - `this.what = to` returns a reference to `this`
+* `change(what, step)` - `this.what += step` returns a reference to `this`
+* `collidesWith(other)` - returns `true` if bounding rectangles overlap
+* `collidesWithMouse()` - return `true` if mouse is inside of bounding rectangle
+* `distanceTo(other)` - return the distance in pixels to `other`
+* `distanceToMouse()` - return the distance in pixels to the mouse
+* `angleTo(other)` - return the angle in radians to `other`
+* `angleToMouse()` - return the angle in radians to the mouse
+* `_draw()` - draw `this` sprite on the canvas, called once per frame
+* `_checkBounds()` - check if `this` spite is off screen, and react accordingly
+* `_update()` - make internal adjustments each frame, is run asynchronously
+* `report()` - return a string representing all relevant debugging information
+* `log()` - log `this.report()` to the console
 
 ## Notes
 (coming soon to a wiki near you)
@@ -95,6 +95,7 @@ The `TextBox` class is a direct extension of the Sprite class. The only real dif
 ### Inherited
 * `_dis.context.textAlign` - how the text should be aligned
 * `_dis.image.src` - will always be assigned to `""`
+
 ### New 
 * `_text` - an `Array` of lines of text to be rendered
 * `_background` - a collection of background variables
@@ -116,3 +117,17 @@ The `TextBox` class is a direct extension of the Sprite class. The only real dif
     * `bottom` - the bottom margin size
     * `right` - the right margin size
     * `left` - the left margin size
+
+## Methods
+### Overrides
+* `constructor(config)` - returns a reference to the newly created `TextBox`
+* `get(what)` - returns `this.what`
+* `set(what, to)` - `this.what = to` returns a reference to `this`
+* `_draw()` - draw `this` on the canvas, called once per frame
+
+### New
+* `showBackground()` - makes background visible
+* `hideBackground()` - makes background invisible
+* `showBorder()` - makes border visible
+* `hideBorder()` - makes border invisible
+* `_fitText()` - resize `this` to perfectly frame the text
