@@ -3,7 +3,7 @@
     * ```main``` - a div to hold all other elements
     * ```title``` - an h2 element to display the game's name
     * ```leftPanel``` - a div used to optionally display useful information
-    * ```canvas``` - a canvas element used to dynamically display images in interesting ways
+    * ```canvas``` - a canvas element used to draw images in interesting ways
     * ```rightPanel``` - a div used to optionally display useful information
     * ```bottomPanel``` - a div used to optionally display useful information
 
