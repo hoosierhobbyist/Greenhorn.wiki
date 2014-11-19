@@ -26,11 +26,6 @@
     * ```ddy``` - change in dy, measured in px/sec**2
     * ```ddz``` - change in dz, measured in levels/sec**2
     * ```dda``` - change in da, measured in radians/sec**2
-* ```_borders``` - (may soon be deprecated)
-    * ```top``` - the top of the bounding rectangle
-    * ```bottom``` - the bottom of the bounding rectangle
-    * ```right``` - the right side of the bounding rectangle
-    * ```left``` - the left side of the bounding rectangle
 
 # Methods
 ### Class Level
@@ -51,7 +46,6 @@
 * ```distanceToMouse()``` - return the distance in pixels to the mouse
 * ```angleTo(other)``` - return the angle in radians to ```other```
 * ```angleToMouse()``` - return the angle in radians to the mouse
-* ```_calcBorders()``` - adjust ```this``` sprite's bounding rectangle
 * ```_draw()``` - draw ```this``` sprite on the canvas
 * ```_checkBounds()``` - check if ```this``` spite is off screen, and react accordingly
 * ```_update()``` - make internal adjustments each frame, is run asynchronously
