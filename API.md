@@ -1,4 +1,5 @@
 # class Greenhorn
+___
 ## Attributes
 * ```_elmnts``` - all of the engine elements
     * ```main``` - a div to hold all other elements
