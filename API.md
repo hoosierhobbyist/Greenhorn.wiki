@@ -1,5 +1,6 @@
 # class Greenhorn
 The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work and also to provide a `context` for all instances of `Sprite` to use to render themselves. There is no reason to instantiate this class with something like `var dontDoThis = new Greenhorn();`. All attributes and methods exist on the class level and can be considered `static`-ish.
+
 ## Attributes
 * ```_elmnts``` - all of the engine elements
     * ```main``` - a div to hold all other elements
@@ -29,6 +30,7 @@ Notes? You want NOTES?! What do you think I am, responsible?
 
 # class Sprite
 The `Sprite` class is the heart and soul of this library. It is responsible for providing a basic framework that all instances and instances of derived classes can use to display themselves on the canvas, and use to interact with the mouse, keyboard, and other sprites in interesting ways. The `Sprite` class itself keeps track of all instances and uses it's `_sortRule` to draw them all in order once per frame.
+
 ## Attributes
 ### Class Level
 * ```_list``` - an array of all ```Sprite``` instances
@@ -85,3 +87,32 @@ The `Sprite` class is the heart and soul of this library. It is responsible for 
 
 ## Notes
 (coming soon to a wiki near you)
+
+# class TextBox
+The `TextBox` class is a direct extension of the Sprite class. The only real difference between them is that a `Sprite` displays an image, whereas a `TextBox` displays text with an optional background and border.
+
+## Attributes
+### Inherited
+* `_dis.context.textAlign` - how the text should be aligned
+* `_dis.image.src` - will always be assigned to `""`
+### New 
+* `_text` - an `Array` of lines of text to be rendered
+* `_background` - a collection of background variables
+    * `color` - the background color
+    * `alpha` - the background alpha
+    * `visible` - boolean to determine if the background should be visible
+* `_border` - a collection of border variables
+    * `size` - size in pixels of the border
+    * `color` - the border color
+    * `alpha` - the border alpha
+    * `visible` - boolean to determine if the border should be visible
+* `_font` - a collection of font variables
+    * `name` - the name of the font
+    * `size` - the size of the font
+    * `color` - the color of the font
+    * `alpha` - the alpha of the font
+* `_margins` - a collection of margin variables
+    * `top` - the top margin size
+    * `bottom` - the bottom margin size
+    * `right` - the right margin size
+    * `left` - the left margin size
