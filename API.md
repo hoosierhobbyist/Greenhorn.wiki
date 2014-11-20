@@ -1,3 +1,59 @@
+# Environment Object
+The environment object, `env`, is a global collection of settings and defaults which can be manipulated by the user making the entire library as customizable as is humanly possible. Anything contained in {} below is the default value before modifications.
+
+## Defaults
+* `env` - attaches itself to the `window` object
+    * `FRAME_RATE` - measured in frames/sec {25}
+    * `BODY_BACKGROUND_COLOR` - {"goldenrod"}
+    * `ENGINE_TITLE` - {`document.title`}
+    * `ENGINE_LEFT_PANEL` - {"LEFT PANEL"}
+    * `ENGINE_RIGHT_PANEL` - {"RIGHT PANEL"}
+    * `ENGINE_BOTTOM_PANEL` - {"BOTTOM PANEL"}
+    * `ENGINE_CANVAS_COLOR` - {"black"}
+    * `ENGINE_BACKGROUND_COLOR` - {"darkgreen"}
+    * `IMAGE_PATH` - common path to image files {""}
+    * `SPRITE_DEFAULT_CONFIG` - assigned to `new Sprite()` if not provided by user
+        * `x` - the x-coordinate {0}
+        * `y` - the y-coordinate {0}
+        * `z` - the z-level {0}
+        * `a` - the angle in radians {0}
+        * `dx` - the per second change in `x` {0}
+        * `dy` - the per second change in `y` {0}
+        * `dz` - the per second change in `z` {0}
+        * `da` - the per second change in `a` {0}
+        * `ddx` - the per second change in `dx` {0}
+        * `ddy` - the per second change in `dy` {0}
+        * `ddz` - the per second change in `dz` {0}
+        * `dda` - the per second change in `da` {0}
+        * `width` - the displayed width {64}
+        * `height` - the displayed height {64}
+        * `imageFile` - the source image file {""}
+        * `visible` - the default `Sprite` visibility {true}
+        * `boundAction` - the default `Sprite` boundary action {"WRAP"}
+    * `TEXT_BOX_DEFAULT_CONFIG` - assigned to `new TextBox()` if not provided by user
+        * `z` - the z-level {-1}
+        * `text` - the default text to be displayed {"\*-TextBox-\*"}
+        * `align` - the text alignment {"center"}
+        * `backgroundColor` - {"black"}
+        * `backgroundAlpha` - {1.0}
+        * `backgroundVisible` - {true}
+        * `borderSize` - {5}
+        * `borderColor` - {"white"}
+        * `borderAlpha` - {1.0}
+        * `borderVisible` - {true}
+        * `fontName` - {"Arial"}
+        * `fontSize` - {8}
+        * `fontColor` - {"white"}
+        * `fontAlpha` - {1.0}
+        * `marginsTop` - {5}
+        * `marginsBottom` - {5}
+        * `marginsRight` - {5}
+        * `marginsLeft` - {5}
+    * `SOUND_PATH` - common path to sound files {""}
+    * `SOUND_DEFAULT_URL` - {""}
+    * `TIMER_START_ON_CONSTRUCTION` - {true}
+    * `BUTTON_DEFAULT_LABEL` - {"Launch the missiles!"}
+
 # class Greenhorn
 The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work and also to provide a `context` for all instances of `Sprite` to use to render themselves. There is no reason to instantiate this class with something like `var dontDoThis = new Greenhorn();`. All attributes and methods exist on the class level and can be considered `static`-ish.
 
