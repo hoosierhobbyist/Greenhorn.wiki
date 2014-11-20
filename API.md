@@ -136,7 +136,6 @@ The `Sprite` class is the heart and soul of this library. It is responsible for 
 * `angleTo(other)` - return the angle in radians to `other`
 * `angleToMouse()` - return the angle in radians to the mouse
 * `_draw()` - draw `this` sprite on the canvas, called once per frame
-* `_checkBounds()` - check if `this` spite is off screen, and react accordingly
 * `_update()` - make internal adjustments each frame, is run asynchronously
 * `report()` - return a string representing all relevant debugging information
 * `log()` - log `this.report()` to the console
