@@ -69,7 +69,6 @@ The Greenhorn class is the engine itself. It's job is to manage all of the HTML 
 ## Methods
 * `getMouseX()` - return the x position of the mouse on `this._elmnts.canvas`
 * `getMouseY()` - return the y position of the mouse on `this._elmnts.canvas`
-* `getBound(side)` - return `this._elmnts.canvas` bounds (cartessian style)
 * `get(elmnt, attr)` - return `this._elmnts[elmnt]` or `this._elmnts[elmnt][attr]`
 * `set(elmnt, attr, what)` - `this._elmnts[elmnt][attr] = what`
 * `addButton(where, label, style, whenClicked)` - add a button to one of the panels
