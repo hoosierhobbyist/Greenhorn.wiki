@@ -143,10 +143,10 @@ The `Sprite` class is the heart and soul of this library. It is responsible for 
 (coming soon to a wiki near you)
 
 # class TextBox
-The `TextBox` class is a direct extension of the Sprite class. The only real difference between them is that a `Sprite` displays an image, whereas a `TextBox` displays text with an optional background and border.
+The `TextBox` class is a direct extension of the `Sprite` class. The only real difference between them is that a `Sprite` displays an image, whereas a `TextBox` displays text with an optional background and border.
 
 ## Attributes
-### Inherited
+### Overrides
 * `_dis.context.textAlign` - how the text should be aligned
 * `_dis.image.src` - will always be assigned to `""`
 
@@ -188,3 +188,34 @@ The `TextBox` class is a direct extension of the Sprite class. The only real dif
 
 ## Notes
 Notes?! You don't need no freaking notes!
+
+#class AniSprite
+The `AniSprite` class behaves exactly like a normal `Sprite`, except that the `imageFile` provided to the constructor is a sprite sheet, and all of the cycles on that sprite sheet must be assigned a name, row, and number of frames.
+
+## Attributes
+There are no overrides of existing `Sprite` attributes. There are several extensions to the `_dis` object however.
+### New
+* `_dis` - determines how `this` should be displayed
+    * `cycles` - an array of `AniCycle`s that describe the sprite sheet
+    * `timer` - a custom `Timer` object used to determine when to switch frames
+    * `current` - the current `AniCycle` being played
+    * `sheetwidth` - the width of the sprite sheet
+    * `sheetHeight` - the height of the sprite sheet
+    * `cellWidth` - the width of each cell on the sprite sheet
+    * `cellHeight` - the height of each cell on the sprite sheet
+    * `frameRate` - speed of the animation, measured in frames/sec
+
+## Methods
+### Overrides
+* `constructor(config)` - returns a reference to the newly created `AniSprite`
+* `get(what)` - returns `this.what`
+* `set(what, to)` - `this.what = to` returns a reference to `this`
+* `_draw()` - draw `this` on the canvas, called once per frame
+* `_update()` - make internal adjustments each frame, is run asynchronously
+
+### New
+* `play()` - plays the `_dis.current` animation cycle
+* `pause()` - pauses the `_dis.current` animation cycle
+
+## Notes
+Last I checked they were *somewhere...over the rainbow*
