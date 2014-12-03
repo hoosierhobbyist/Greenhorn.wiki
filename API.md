@@ -5,7 +5,6 @@ The environment object, `env`, is a global collection of settings and defaults w
 * `env` - attaches itself to the `window` object
     * `FRAME_RATE` - measured in frames/sec {25}
     * `BODY_BACKGROUND_COLOR` - {"goldenrod"}
-    * `ENGINE_TITLE` - {`document.title`}
     * `ENGINE_LEFT_PANEL` - {"LEFT PANEL"}
     * `ENGINE_RIGHT_PANEL` - {"RIGHT PANEL"}
     * `ENGINE_BOTTOM_PANEL` - {"BOTTOM PANEL"}
@@ -49,13 +48,21 @@ The environment object, `env`, is a global collection of settings and defaults w
         * `marginsBottom` - {5}
         * `marginsRight` - {5}
         * `marginsLeft` - {5}
+    * `ANISPRITE_DEFAULT_CONFIG` - assigned to `new AniSprite()` if not provided by the user
+        * `cellWidth` - the width of each cell in the sprite sheet {32}
+        * `cellHeight` - the height of each cell in the sprite sheet {32}
+        * `frameRate` - measured in frames/sec {5}
+        * `numFrames` - the number of frames in each animation cycle
     * `SOUND_PATH` - common path to sound files {""}
-    * `SOUND_DEFAULT_URL` - {""}
+    * `USE_AUDIO_TAG` - determines if a DOM `<audio>` tag or the Web Audio API is used {false}
+    * `SOUND_DEFAULT_CONFIG` - assigned to `new Sound()` if not provided by the user
+        * `url` - the path to a sound file {""}
+        * `playOnLoad` - determines if a sound should be played immediately {false}
     * `TIMER_START_ON_CONSTRUCTION` - {true}
     * `BUTTON_DEFAULT_LABEL` - {"Launch the missiles!"}
 
 # class Greenhorn
-The Greenhorn class is the engine itself. It's job is to manage all of the HTML elements that make the engine work and also to provide a `context` for all instances of `Sprite` to use to render themselves. There is no reason to instantiate this class with something like `var dontDoThis = new Greenhorn();`. All attributes and methods exist on the class level and can be considered `static`-ish.
+The Greenhorn class is the engine itself. It's job is to manage all of the HTML DOM elements that make the engine work and also to provide a `context` for all instances of `Sprite` to use to render themselves. There is no reason to instantiate this class with something like `var dontDoThis = new Greenhorn();`. All attributes and methods exist on the class level and can be considered `static`-ish.
 
 ## Attributes
 * `_elmnts` - all of the engine elements
@@ -140,7 +147,67 @@ The `Sprite` class is the heart and soul of this library. It is responsible for 
 * `log()` - log `this.report()` to the console
 
 ## Notes
-(coming soon to a wiki near you)
+### Construction
+The sprite class accepts a configuration object as it's single parameter. The user does not have to provide every single expected value, as anything not provided will be filled in by `env.SPRITE_DEFAULT_CONFIG` before construction. The acceptable parameters are as follow, anything else will throw an exception:
+* `x`
+* `y`
+* `z`
+* `a`
+* `dx`
+* `dy`
+* `dz`
+* `da`
+* `ddx`
+* `ddy`
+* `ddz`
+* `dda`
+* `width`
+* `height`
+* `imageFile`
+* `visible`
+* `boundAction`
+
+Of these, only `imageFile` is 100% required. Without an image to draw, the engine will crash. To see what the defaults are, checkout the documentation on `env.SPRITE_DEFAULT_CONFIG` at the top of this page.
+
+### Getting
+The `Sprite` object has a single `get` method which accepts a string parameter telling the `Sprite` what it is you would like to `get`. The acceptable strings are as follows, anything else will throw an exception:
+* `'display'` - the entire `_dis` object
+* `'position'` - the entire `_pos` object
+* `'motion'` - the entire `_mot` object
+* `'acceleration'` - the entire `_acc` object
+* `'imageFile'` - `this._dis.image.src`
+* `'width'` - `this._dis.width`
+* `'height'` - `this._dis.height`
+* `'visible'` - `this._dis.visible`
+* `'boundAction'` - `this._dis.boundAction`
+* `'x'` - `this._pos.x`
+* `'y'` - `this._pos.y`
+* `'z'` - `this._pos.z`
+* `'a'` - `this._pos.a`
+* `'dx'` - `this._mot.dx`
+* `'dy'` - `this._mot.dy`
+* `'dz'` - `this._mot.dz`
+* `'da'` - `this._mot.da`
+* `'ddx'` - `this._acc.ddx`
+* `'ddy'` - `this._acc.ddy`
+* `'ddz'` - `this._acc.ddz`
+* `'dda'` - `this._acc.dda`
+* `'top'` - the top border of the bounding rectangle
+* `'bottom'` - the bottom border of the bounding rectangle
+* `'right'` - the right border of the bounding rectangle
+* `'left'` - the left border of the bounding rectangle
+* `'distance'` - the distance of `this` in pixels from the centered canvas origin
+* `'speed'` - the speed in pixels/sec of `this`
+* `'rate'` - the rate of acceleration in pixels/sec**2 of `this`
+* `'posAngle'` - the angle in radians from the centered canvas origin
+* `'motAngle'` - the angle of motion in radians relative to `this`
+* `'accAngle'` - the angle of acceleration in radians relative to `this`
+
+Please note that `_dis.image` and `_dis.context` are not listed as being get-able. Although they can be accessed directly with something like `mySprite._dis.context = somethingBad`, I would ask that this not be done without a *very* good reason. A normal user should never have to worry about these two objects as they are only used internally.
+
+### Setting
+The `Sprite` object has a single `set` method which accepts a string parameter telling the `Sprite` what it is you would like to `set`. The acceptable strings are as follows, anything else will throw an exception:
+* Work in progress
 
 # class TextBox
 The `TextBox` class is a direct extension of the `Sprite` class. The only real difference between them is that a `Sprite` displays an image, whereas a `TextBox` displays text with an optional background and border.
