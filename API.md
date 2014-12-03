@@ -52,9 +52,9 @@ The environment object, `env`, is a global collection of settings and defaults w
         * `cellWidth` - the width of each cell in the sprite sheet {32}
         * `cellHeight` - the height of each cell in the sprite sheet {32}
         * `frameRate` - measured in frames/sec {5}
-        * `numFrames` - the number of frames in each animation cycle
+        * `numFrames` - the number of frames in each animation cycle {8}
     * `SOUND_PATH` - common path to sound files {""}
-    * `USE_AUDIO_TAG` - determines if a DOM `<audio>` tag or the Web Audio API is used {false}
+    * `USE_AUDIO_TAG` - decides if an `<audio>` tag or the Web Audio API is used {false}
     * `SOUND_DEFAULT_CONFIG` - assigned to `new Sound()` if not provided by the user
         * `url` - the path to a sound file {""}
         * `playOnLoad` - determines if a sound should be played immediately {false}
