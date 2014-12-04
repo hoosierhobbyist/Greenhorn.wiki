@@ -274,7 +274,7 @@ mySprite.change('position', {x: 1, y: 1});
 myOtherSprite.change('acceleration', {ddx: 2, ddy: 2});
 myOtherOtherSprite.change('display', {width: 5, height: 5});
 ```
-I'll spare you the details of why this is (unless you're curious, then just fell free to email me).
+I'll spare you the details of why this is (unless you're curious, then just fell free to email me). Finally, in order to be able to think about change in terms of something per second instead of something per frame, all fundamental numeric changes are divided by `env.FRAME_RATE` before being added to `what`. This takes the frame rate completely out of the equation, because a higher frame rate will lead to a smaller step each frame and the overall change over time will always be the same.
 
 ### Collision Detection
 As of right now, the engine uses an *extremely* simple bounding rectangle collision detection routine. This is something I plan to improve upon in the future, but for right now that's the way it is. There are three basic collision detection methods, they are:
