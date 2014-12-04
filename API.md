@@ -135,12 +135,9 @@ The `Sprite` class is the heart and soul of this library. It is responsible for 
 * `get(what)` - returns `this.what`
 * `set(what, to)` - `this.what = to` returns a reference to `this`
 * `change(what, step)` - `this.what += step` returns a reference to `this`
-* `collidesWith(other)` - returns `true` if bounding rectangles overlap
-* `collidesWithMouse()` - return `true` if mouse is inside of bounding rectangle
+* `collidesWith(other)` - returns `true` if `this` and `other` are colliding
 * `distanceTo(other)` - return the distance in pixels to `other`
-* `distanceToMouse()` - return the distance in pixels to the mouse
 * `angleTo(other)` - return the angle in radians to `other`
-* `angleToMouse()` - return the angle in radians to the mouse
 * `_draw()` - draw `this` sprite on the canvas, called once per frame
 * `_update()` - make internal adjustments each frame, is run asynchronously
 * `report()` - return a string representing all relevant debugging information
@@ -206,8 +203,101 @@ The `Sprite` object has a single `get` method which accepts a string parameter t
 Please note that `_dis.image` and `_dis.context` are not listed as being get-able. Although they can be accessed directly with something like `mySprite._dis.context = somethingBad`, I would ask that this not be done without a *very* good reason. A normal user should never have to worry about these two objects as they are only used internally.
 
 ### Setting
-The `Sprite` object has a single `set` method which accepts a string parameter telling the `Sprite` what it is you would like to `set`. The acceptable strings are as follows, anything else will throw an exception:
-* Work in progress
+The `Sprite` object has a single `set` method which accepts two string parameters. The first tells the `Sprite` what it is you would like to `set`, and the second is the new value of what you're setting. The acceptable `what` strings are as follows, anything else will throw an exception:
+* `'display'` - set values on `this._dis`, expects an object
+* `'position'` - set values on `this._pos`, expects an object
+* `'motion'` - set values on `this._mot`, expects an object
+* `'acceleration'` - set values on `this._acc`, expects an object
+* `'config'` - set any value(s) on any object(s), expects an object
+* `'imageFile'` - set `this._dis.image.src`, expects a string
+* `'width'` - set `this._dis.width`, expects a number
+* `'height'` - set `this._dis.height`, expects a number
+* `'visible'` - set `this._dis.visible`, expects a boolean
+* `'boundAction'` - set `this._dis.boundAction`, expects a string
+* `'x'` - set `this._pos.x`, expects a number
+* `'y'` - set `this._pos.y`, expects a number
+* `'z'` - set `this._pos.z`, expects a number
+* `'a'` - set `this._pos.a`, expects a number
+* `'dx'` - set `this._mot.dx`, expects a number
+* `'dy'` - set `this._mot.dy`, expects a number
+* `'dz'` - set `this._mot.dz`, expects a number
+* `'da'` - set `this._mot.da`, expects a number
+* `'ddx'` - set `this._acc.ddx`, expects a number
+* `'ddy'` - set `this._acc.ddy`, expects a number
+* `'ddz'` - set `this._acc.ddz`, expects a number
+* `'dda'` - set `this._acc.dda`, expects a number
+* `'distance'` - set `this._pos.x` and `this._pos.y` together, expects a number
+* `'speed'` - set `this._mot.dx` and `this._mot.dy` together, expects a number
+* `'rate'` - set `this._acc.ddx` and `this._acc.ddy` together, expects a number
+* `'posAngle'` - set `this._pos.x` and `this._pos.y` together, expects a number
+* `'motAngle'` - set `this._mot.dx` and `this._mot.dy` together, expects a number
+* `'accAngle'` - set `this._acc.ddx` and `this._acc.ddy` together, expects a number
+
+There are a few things to note. Firstly, just like with `get`, `_dis.image` and `_dis.context` are not to be considered set-able under anything less than extrodinary circumstances. Secondly, the options display, position, motion, acceleration, and config recursively call `set` with all of the key-value pairs of the supplied object. So those keys must be valid options. And finally, the options distance, speed, rate, posAngle, motAngle, and accAngle aren't actual values of the sprite object. They are conveinence options that allow the user to think in terms of vectors with a magnitude and direction.
+
+### Changing
+The `Sprite` object has a single `change` method which accepts two string parameters. The first tells the `Sprite` what it is you would like to `change`, and the second is the step by which you would like to change. The acceptable `what` strings are as follows, anything else will throw an exception:
+* `'display'` - change values on `this._dis`, expects an object
+* `'position'` - change values on `this._pos`, expects an object
+* `'motion'` - change values on `this._mot`, expects an object
+* `'acceleration'` - change values on `this._acc`, expects an object
+* `'width'` - change `this._dis.width` by step
+* `'height'` - change `this._dis.height` by step
+* `'x'` - change `this._pos.x` by step
+* `'y'` - change `this._pos.y` by step
+* `'z'` - change `this._pos.z` by step
+* `'a'` - change `this._pos.a` by step
+* `'dx'` - change `this._mot.dx` by step
+* `'dy'` - change `this._mot.dy` by step
+* `'dz'` - change `this._mot.dz` by step
+* `'da'` - change `this._mot.da` by step
+* `'ddx'` - change `this._acc.ddx` by step
+* `'ddy'` - change `this._acc.ddy` by step
+* `'ddz'` - change `this._acc.ddz` by step
+* `'dda'` - change `this._acc.dda` by step
+* `'distance'` - change `this._pos.x` and `this._pos.y` together
+* `'speed'` - change `this._mot.dx` and `this._mot.dy` together
+* `'rate'` - change `this._acc.ddx` and `this._acc.ddy` together
+* `'posAngle'` - change `this._pos.x` and `this._pos.y` together
+* `'motAngle'` - change `this._mot.dx` and `this._mot.dy` together
+* `'accAngle'` - change `this._acc.ddx` and `this._acc.ddy` together
+
+There are a few things to note about the `change` method. Fistly, just like with `get` and `set`, `_dis.image` and `_dis.context` are simply not change-able. However, in this case, because `imageFile`, `_dis.visible` and `_dis.boundAction` are not numeric values, they cannot be incremented (or decremented) so they are also not change-able. Secondly, the options display, position, motion, and acceleration recursively call `this.change` with the key-value pairs of the supplied object. However, because we are changing here and not reassigning, the first letter of each key will be stripped before being fed back into `change`. Basically what this means is that the correct way to change multiple values is like this:
+```javascript
+mySprite.change('position', {dx: 1, dy: 1});
+myOtherSprite.change('acceleration', {dddx: 2, dddy: 2});
+myOtherOtherSprite.change('display', {dwidth: 5, dheight: 5});
+```
+and **NOT** like this:
+```javascript
+mySprite.change('position', {x: 1, y: 1});
+myOtherSprite.change('acceleration', {ddx: 2, ddy: 2});
+myOtherOtherSprite.change('display', {width: 5, height: 5});
+```
+I'll spare you the details of why this is (unless you're curious, then just fell free to email me).
+
+### Collision Detection
+As of right now, the engine uses an *extremely* simple bounding rectangle collision detection routine. This is something I plan to improve upon in the future, but for right now that's the way it is. There are three basic collision detection methods, they are:
+* `collidesWith(other)`
+* `distanceTo(other)`
+* `angleTo(other)`
+
+All three methods can either be feed the string 'mouse', or a reference to another sprite. `collidesWith` will return a boolean, `distanceTo` will return the number of pixels between the center points, and `angleTo` will return the angle between the center points in radians.
+
+### Drawing
+Drawing a `Sprite` on the screen is not something that an ordinary user should every have to worry about. The `_draw` method takes care of this once per frame in the `_masterUpdate` function. More experienced users may find it useful to override `_draw` in a child class (in fact that's exactly what I did in the `TextBox` and `AniSprite` classes). If you chose to do that, there are a few things you should know. Firstly, always start with this line: `if this._dis.visible`. The `Sprite` should never be drawn if `_dis.visible` is set to false. Secondly, always write `this._dis.context.save();` before modifying the context. This is because the `context` is shared by all instances of the `Sprite` class. Forgetting to save the current context then restore it later could have unexpected consequences. Thirdly, do *not* call `super`. If you're going to override the draw method, then it doesn't make sense to draw it twice. Fourthly, you must translate *then* rotate like this:
+```javascript
+this._dis.context.translate(this._pos.x, -this._pos.y);
+this._dis.context.rotate(-this._pos.a);
+```
+The negative signs infront of `_pos.y` and `_pos.a` allow us to pretend that the y-axis increases upward (instead of downward) and that radial angles increase counter-clockwise (instead of clockwise). And finally, always end with a call to `this._dis.context.restore();` to match the earlier save.
+
+### Updating
+An individual `Sprite`'s `_update` function is executed asynchronously from the main `_masterUpdate` function. In order to achieve this, `this._update` must be bound to an individual `Sprite` instance upon construction (something that CoffeeScript makes *insanely* easy). If you don't know what this means, don't worry about it. If you would like to extend the `Sprite` class though, here's what you need to know. Firstly,
+always check the visibility with `if this._dis.visible`. While this is not *as* nessecary as it is with `_draw`, I still consider it to be good practice. Secondly, do what ever it is you want to do **before** calling super. Again this is not *strictly* nessecary, but it's the pattern I follow. And finally, **always** call `super`. The `Sprite`'s update function does a lot of important things that you can't afford not to execute. In CoffeeScript, all you must do is end your `_update` function with the line `super()`. In JavaScript its a little more complicated. You must include this line `*ClassName*.__super__._update.call(this);`
+
+### Debugging
+The `Sprite` class has two debugging methods that most people won't ever have to worry about. They are `report()` and `log()`. `report` returns a nicely formatted string that displays all relevant `Sprite` data. That string can be feed into a `TextBox` or anything else you might like. `log` simply takes the `report` string and logs it to the console, if one is available.
 
 # class TextBox
 The `TextBox` class is a direct extension of the `Sprite` class. The only real difference between them is that a `Sprite` displays an image, whereas a `TextBox` displays text with an optional background and border.
